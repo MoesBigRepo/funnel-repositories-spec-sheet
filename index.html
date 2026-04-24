@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Funnel Repositories // Spec Sheet</title>
+<meta name="description" content="Spec-sheet reference of high-performing sales funnel repositories from ClickFunnels, GoHighLevel, and platform-agnostic swipe files.">
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --bg-deep: #050506;
+    --surface: #121215;
+    --surface-hi: #1a1a1f;
+    --rule: #2a2a30;
+    --rule-strong: #3a3a42;
+    --ink: #f4f4f6;
+    --ink-soft: #c0c0c6;      /* 11.2:1 on bg - AAA body */
+    --ink-muted: #94949c;     /* 6.0:1  on bg - AA body, AAA large */
+    --ink-dim: #6e6e76;       /* 3.6:1  on bg - decorative only, never body */
+    --accent: #ff7a2a;        /* lifted amber, safer against deuteran muddying */
+    --accent-hot: #ff9355;
+    --accent-dim: rgba(255, 122, 42, 0.16);
+    --accent-edge: rgba(255, 122, 42, 0.55);
+    --accent-shade: rgba(255, 122, 42, 0.06);
+    --display: ui-sans-serif, system-ui, -apple-system, "SF Pro Display", "SF Pro Text", "Segoe UI Variable", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+    --ease: cubic-bezier(0.2, 0.9, 0.1, 1);
+  }
+  * { box-sizing: border-box; }
+  html {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 16.5px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode: screen;
+    opacity: 0.5;
+  }
+  ::selection { background: var(--accent-dim); color: var(--accent-hot); }
+
+  /* ==== SKIP LINK ==== */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 16px;
+    z-index: 100;
+    background: var(--accent);
+    color: var(--bg);
+    padding: 10px 20px 10px 26px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  }
+  .skip-link:focus {
+    left: 24px;
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .page {
+    position: relative;
+    z-index: 2;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 56px 32px 120px;
+  }
+
+  /* ==== HEADER / NAMEPLATE ==== */
+  header.hero {
+    position: relative;
+    padding-bottom: 36px;
+    margin-bottom: 48px;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 72px, var(--rule) 72px, var(--rule) 100%);
+  }
+
+  .plate {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .plate .tag {
+    color: var(--accent);
+    border: 1px solid var(--accent-edge);
+    padding: 5px 18px;
+    background: var(--accent-shade);
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    font-weight: 700;
+  }
+  .plate .divider { flex: 0 0 24px; height: 1px; background: var(--rule-strong); }
+
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(40px, 7vw, 68px);
+    line-height: 0.98;
+    margin: 0 0 20px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: #fafafa;
+    text-wrap: balance;
+  }
+  h1 .accent {
+    color: var(--accent);
+    font-weight: 700;
+    /* slight optical-weight bump so the // reads even in grayscale */
+  }
+
+  .lede {
+    color: var(--ink-soft);
+    font-size: 17.5px;
+    max-width: 64ch;
+    margin: 0 0 24px;
+    line-height: 1.55;
+    text-wrap: pretty;
+    font-weight: 400;
+  }
+  .lede strong {
+    color: var(--ink);
+    font-weight: 700;
+    /* strong = both color lift + weight bump, redundant signals */
+  }
+
+  .readout {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: 20px;
+    font-family: var(--mono);
+  }
+  .readout > div {
+    background: var(--bg);
+    padding: 14px 16px;
+  }
+  .readout .label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .readout .value {
+    font-size: 15.5px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+  }
+  .readout .value.accent {
+    color: var(--accent);
+    font-weight: 700;
+    /* numeric value gets color + weight so colorblind users see hierarchy */
+  }
+
+  /* ==== TABLE OF CONTENTS ==== */
+  nav.toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 36px 0 56px;
+  }
+  nav.toc a {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    text-decoration: none;
+    color: var(--ink-soft);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 11px 20px 11px 24px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    transition: color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  nav.toc a:hover, nav.toc a:focus-visible {
+    color: var(--accent);
+    background: var(--surface-hi);
+  }
+  nav.toc a:active { transform: translateY(1px); }
+  nav.toc a .idx {
+    color: var(--accent);
+    margin-right: 10px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    /* accent + weight bump: legible without color */
+  }
+
+  /* ==== SECTION (SECTOR) ==== */
+  section.tier {
+    margin: 72px 0 0;
+    scroll-margin-top: 24px;
+  }
+  .sector-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+  .sector-head::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 56px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .sector-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .sector-num {
+    display: inline-block;
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 5px 14px 5px 18px;
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    letter-spacing: 0.1em;
+    /* dark text on amber: 7.6:1 contrast, passes AAA even in color-inverted vision */
+  }
+  .sector-meta {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  h2 {
+    font-size: clamp(26px, 3.2vw, 34px);
+    font-weight: 700;
+    margin: 16px 0 10px;
+    letter-spacing: -0.02em;
+    color: #fafafa;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .tier-sub {
+    color: var(--ink-soft);
+    font-size: 16px;
+    margin: 0 0 24px;
+    max-width: 72ch;
+    line-height: 1.55;
+    text-wrap: pretty;
+    font-weight: 400;
+  }
+
+  h3.group {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    margin: 32px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  h3.group::before {
+    content: "";
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    background: var(--accent);
+    /* 2px bar instead of 1px = clear shape cue for low-vision or grayscale */
+  }
+
+  /* ==== CARDS ==== */
+  ol.cards {
+    list-style: none;
+    counter-reset: item;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+  ol.cards li {
+    counter-increment: item;
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 18px 22px 18px 76px;
+    transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+  ol.cards li::before {
+    content: counter(item, decimal-leading-zero);
+    position: absolute;
+    left: 16px;
+    top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 26px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--bg-deep);
+    border: 1px solid var(--rule-strong);
+    clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+    letter-spacing: 0.08em;
+    /* amber + weight 800 + mono + box shape: four cues */
+  }
+  ol.cards li::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    background: linear-gradient(135deg, transparent 50%, var(--accent) 50%);
+    opacity: 0;
+    transition: opacity 0.2s var(--ease);
+  }
+  ol.cards li:hover, ol.cards li:focus-within {
+    background: var(--surface-hi);
+    border-color: var(--accent-edge);
+  }
+  ol.cards li:hover::after, ol.cards li:focus-within::after { opacity: 1; }
+
+  .card-title {
+    font-weight: 600;
+    font-size: 17px;
+    margin: 0 0 5px;
+    color: #fafafa;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+  }
+  .card-desc {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin: 4px 0 12px;
+    line-height: 1.55;
+    max-width: 68ch;
+    font-weight: 400;
+  }
+
+  /* ==== LINKS: color + underline + glyph + prefix (four redundant signals) ==== */
+  .card-links {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .card-links a {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    text-decoration: underline solid var(--accent-edge);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-skip-ink: auto;
+    padding: 2px 0;
+    word-break: break-all;
+    transition: color 0.15s var(--ease), text-decoration-color 0.15s var(--ease), text-decoration-thickness 0.15s var(--ease);
+  }
+  .card-links a::before {
+    content: "// ";
+    color: var(--ink-muted);
+    font-weight: 600;
+    /* structural prefix visible in grayscale */
+  }
+  .card-links a::after {
+    content: " \2197";  /* ↗ north-east arrow */
+    display: inline-block;
+    margin-left: 2px;
+    text-decoration: none;
+    opacity: 0.75;
+    font-family: var(--display);
+    font-weight: 700;
+    /* shape cue that signals external link without needing color */
+  }
+  .card-links a:hover,
+  .card-links a:focus-visible {
+    color: var(--accent-hot);
+    text-decoration-color: var(--accent-hot);
+    text-decoration-thickness: 2px;
+  }
+
+  /* ==== BEST PRACTICES (SECTOR 05) ==== */
+  .bp-group { margin-top: 44px; }
+  .bp-group:first-of-type { margin-top: 20px; }
+
+  .bp-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .bp-head .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 5px 16px 5px 20px;
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .bp-head .title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #fafafa;
+  }
+  .bp-head .subtitle {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-left: auto;
+    font-weight: 600;
+  }
+
+  .bp-spec {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 20px;
+    font-family: var(--mono);
+  }
+  .bp-spec > div {
+    background: var(--bg);
+    padding: 12px 14px;
+  }
+  .bp-spec .k {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .bp-spec .v {
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .principles {
+    list-style: none;
+    counter-reset: pr;
+    padding: 0;
+    margin: 0 0 20px;
+    display: grid;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .principles li {
+    counter-increment: pr;
+    background: var(--surface);
+    padding: 16px 20px 16px 68px;
+    position: relative;
+    transition: background 0.2s var(--ease);
+  }
+  .principles li:hover { background: var(--surface-hi); }
+  .principles li::before {
+    content: counter(pr, decimal-leading-zero);
+    position: absolute;
+    left: 18px;
+    top: 16px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+  .principles .rule {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #fafafa;
+    margin: 0 0 4px;
+    letter-spacing: -0.005em;
+  }
+  .principles .detail {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin: 0 0 8px;
+    max-width: 66ch;
+  }
+  .principles .cite {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: underline solid var(--accent-edge);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    word-break: break-all;
+    font-weight: 500;
+  }
+  .principles .cite::before {
+    content: "// ";
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .principles .cite::after {
+    content: " \2197";
+    display: inline-block;
+    margin-left: 2px;
+    text-decoration: none;
+    opacity: 0.75;
+    font-weight: 700;
+  }
+  .principles .cite:hover,
+  .principles .cite:focus-visible {
+    color: var(--accent-hot);
+    text-decoration-color: var(--accent-hot);
+    text-decoration-thickness: 2px;
+  }
+
+  .gallery-head {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    margin: 28px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .gallery-head::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px;
+  }
+  .tile {
+    position: relative;
+    display: block;
+    padding: 16px 18px 16px 60px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    text-decoration: none;
+    color: var(--ink);
+    transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+  .tile:hover, .tile:focus-visible {
+    background: var(--surface-hi);
+    border-color: var(--accent-edge);
+  }
+  .tile::before {
+    content: attr(data-idx);
+    position: absolute;
+    left: 14px;
+    top: 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    background: var(--bg-deep);
+    border: 1px solid var(--rule-strong);
+    padding: 3px 8px 3px 10px;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  }
+  .tile::after {
+    content: " \2197";
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    color: var(--ink-muted);
+    font-size: 14px;
+    font-weight: 700;
+    transition: color 0.2s var(--ease);
+  }
+  .tile:hover::after, .tile:focus-visible::after { color: var(--accent); }
+  .tile .domain {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: underline solid var(--accent-edge);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    letter-spacing: -0.005em;
+    margin-bottom: 6px;
+    word-break: break-all;
+  }
+  .tile .note {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    margin-bottom: 6px;
+  }
+  .tile .tags {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+  }
+  .tile .tags .chip {
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  /* ==== OPERATING PROCEDURE ==== */
+  section.howto {
+    margin-top: 80px;
+    background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+    border: 1px solid var(--rule);
+    padding: 36px 36px 34px;
+    position: relative;
+  }
+  section.howto::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 72px;
+    height: 2px;
+    background: var(--accent);
+  }
+  section.howto .sector-badge { margin-bottom: 10px; }
+  section.howto h2 { font-size: 24px; margin: 0 0 16px; }
+  section.howto ol {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    counter-reset: op;
+    display: grid;
+    gap: 12px;
+  }
+  section.howto ol li {
+    counter-increment: op;
+    position: relative;
+    padding: 12px 0 12px 60px;
+    color: var(--ink-soft);
+    font-size: 15.5px;
+    line-height: 1.55;
+    border-top: 1px solid var(--rule);
+    text-wrap: pretty;
+  }
+  section.howto ol li:first-child { border-top: none; padding-top: 2px; }
+  section.howto ol li::before {
+    content: counter(op, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    /* weight 800 + mono + amber: readable in all vision modes */
+  }
+  section.howto ol li:first-child::before { top: 2px; }
+  section.howto ol li strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* ==== FOOTER ==== */
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+  }
+  footer .cell .label {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-muted);
+    font-size: 10.5px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  footer .cell .value {
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    word-break: break-all;
+    font-weight: 500;
+  }
+
+  /* ==== FOCUS STATES (keyboard + colorblind safe) ==== */
+  a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    /* white outline on dark = luminance-based cue, vision-mode independent */
+  }
+  .card-links a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  nav.toc a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* ==== PRINT ==== */
+  @media print {
+    body::before { display: none; }
+    html, body { background: #fff; color: #000; }
+    .card-title, h1, h2 { color: #000; }
+    h1 .accent { color: #a63d00; }
+    .card-desc, .lede, .tier-sub, section.howto li { color: #333; }
+    nav.toc, .readout, .skip-link { display: none; }
+    ol.cards li { break-inside: avoid; background: #fff; border-color: #bbb; padding-left: 18px; }
+    ol.cards li::before, ol.cards li::after { display: none; }
+    .card-links a { color: #a63d00; text-decoration-color: #a63d00; }
+    section.tier { break-inside: avoid-page; }
+    section.howto { background: #fff; border-color: #bbb; }
+  }
+
+  /* ==== RESPONSIVE ==== */
+  @media (max-width: 720px) {
+    .page { padding: 36px 18px 80px; }
+    .readout { grid-template-columns: repeat(2, 1fr); }
+    footer { grid-template-columns: repeat(2, 1fr); }
+    ol.cards li { padding: 14px 14px 14px 64px; }
+    ol.cards li::before { left: 12px; top: 14px; }
+    section.howto { padding: 24px 22px; }
+    .sector-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#tier1">Skip to content</a>
+
+<main class="page">
+
+<header class="hero">
+  <div class="plate">
+    <span class="tag">RVLTO</span>
+    <span>Reference / Funnel Repositories</span>
+    <span class="divider"></span>
+    <span>Build 2026.04.24</span>
+  </div>
+  <h1>Funnel repositories <span class="accent">//</span> spec sheet</h1>
+  <p class="lede">Curated index of the strongest public repositories for studying high-performing sales funnel <strong>structures</strong> from ClickFunnels, GoHighLevel, and platform-agnostic swipe files. Organized into four sectors so you know exactly where to start and what each source is built for.</p>
+  <div class="readout" role="group" aria-label="Document stats">
+    <div>
+      <div class="label">Sectors</div>
+      <div class="value accent">05</div>
+    </div>
+    <div>
+      <div class="label">Sources</div>
+      <div class="value">31</div>
+    </div>
+    <div>
+      <div class="label">Principles</div>
+      <div class="value">18</div>
+    </div>
+    <div>
+      <div class="label">Live Examples</div>
+      <div class="value">18</div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sector index">
+  <a href="#tier1"><span class="idx">01</span>Cloneable libraries</a>
+  <a href="#tier2"><span class="idx">02</span>Swipe files</a>
+  <a href="#tier3"><span class="idx">03</span>Visual inspiration</a>
+  <a href="#tier4"><span class="idx">04</span>Proof targets</a>
+  <a href="#tier5"><span class="idx">05</span>Best practices</a>
+  <a href="#howto"><span class="idx">OP</span>Operating procedure</a>
+</nav>
+
+<!-- ==== SECTOR 01 ==== -->
+<section class="tier t1" id="tier1" aria-labelledby="h-tier1">
+  <div class="sector-head">
+    <div class="sector-badge"><span class="sector-num">01</span><span>Sector One / Cloneable</span></div>
+    <div class="sector-meta">16 Entries</div>
+  </div>
+  <h2 id="h-tier1">Cloneable libraries. Start here.</h2>
+  <p class="tier-sub">Full funnel structures you can import or clone end-to-end. Fastest way to see page order, CTAs, upsell flow, and follow-up sequences in one artifact.</p>
+
+  <h3 class="group">ClickFunnels / Share-funnels &amp; templates</h3>
+  <ol class="cards">
+    <li>
+      <div class="card-title">ClickFunnels Official. Ultimate List of Share Funnels</div>
+      <div class="card-desc">Master index of every publicly shared CF funnel. Updated regularly. Best single starting point.</div>
+      <div class="card-links"><a href="https://www.clickfunnels.com/blog/ultimate-list-clickfunnels-share-funnels/">clickfunnels.com/blog/ultimate-list-clickfunnels-share-funnels</a></div>
+    </li>
+    <li>
+      <div class="card-title">ClickFunnels. 100+ Free Sales Funnel Templates</div>
+      <div class="card-desc">Official 100+ templates built by pro CF designers, organized by funnel type.</div>
+      <div class="card-links"><a href="https://goto.clickfunnels.com/100-free-templates">goto.clickfunnels.com/100-free-templates</a></div>
+    </li>
+    <li>
+      <div class="card-title">Khris Digital. CF 2.0 Share Funnels + 100+ free</div>
+      <div class="card-desc">Curated free share-funnel links you can clone in one click.</div>
+      <div class="card-links">
+        <a href="https://khrisdigital.com/clickfunnels-share-funnels/">khrisdigital.com/clickfunnels-share-funnels</a>
+        <a href="https://khrissteven.com/free-clickfunnels-templates/">khrissteven.com/free-clickfunnels-templates</a>
+      </div>
+    </li>
+    <li>
+      <div class="card-title">DotCom Dollar. 33 Free CF Share Funnels by niche</div>
+      <div class="card-desc">Organized by industry: real estate, fitness, dental, agencies, and more.</div>
+      <div class="card-links"><a href="https://www.dotcomdollar.com/free-clickfunnels-share-funnels-templates/">dotcomdollar.com/free-clickfunnels-share-funnels-templates</a></div>
+    </li>
+    <li>
+      <div class="card-title">EmailDrips. 140+ ClickFunnels Templates</div>
+      <div class="card-desc">One of the largest free CF template aggregations.</div>
+      <div class="card-links"><a href="https://www.emaildrips.com/clickfunnels-templates/">emaildrips.com/clickfunnels-templates</a></div>
+    </li>
+    <li>
+      <div class="card-title">The Funnel Brother. 22 Best CF Examples + Templates roundup</div>
+      <div class="card-desc">Editorial breakdowns of what makes each funnel work.</div>
+      <div class="card-links">
+        <a href="https://www.thefunnelbro.com/clickfunnels-examples/">thefunnelbro.com/clickfunnels-examples</a>
+        <a href="https://www.thefunnelbro.com/clickfunnels-templates/">thefunnelbro.com/clickfunnels-templates</a>
+      </div>
+    </li>
+    <li>
+      <div class="card-title">CF Funnels Templates Marketplace</div>
+      <div class="card-desc">Free plus paid templates marketplace.</div>
+      <div class="card-links"><a href="https://cffunnelstemplates.com/">cffunnelstemplates.com</a></div>
+    </li>
+    <li>
+      <div class="card-title">ClickFunnels Funnel U Swipes (inside CF account)</div>
+      <div class="card-desc">CF's in-platform "Fighter Funnels" library. Proven high-converters for saturated niches.</div>
+      <div class="card-links"><a href="https://support.myclickfunnels.com/docs/funnel-u-swipes-faqs">support.myclickfunnels.com/docs/funnel-u-swipes-faqs</a></div>
+    </li>
+  </ol>
+
+  <h3 class="group">GoHighLevel / Snapshots &amp; funnel templates</h3>
+  <ol class="cards">
+    <li>
+      <div class="card-title">GHL Automations. 350 ready-made funnel templates</div>
+      <div class="card-desc">Largest free-leaning GHL collection. Industry-spanning.</div>
+      <div class="card-links">
+        <a href="https://ghlautomations.com/">ghlautomations.com</a>
+        <a href="https://ghlautomations.com/clickfunnel-sites-ghl-snapshot-sales-page">ghlautomations.com/clickfunnel-sites-ghl-snapshot-sales-page</a>
+      </div>
+    </li>
+    <li>
+      <div class="card-title">Top GHL Snapshots</div>
+      <div class="card-desc">Aggregator of high-quality snapshot providers.</div>
+      <div class="card-links"><a href="https://topghlsnapshots.com/">topghlsnapshots.com</a></div>
+    </li>
+    <li>
+      <div class="card-title">GHL Central. Best GHL Snapshots 2026</div>
+      <div class="card-desc">Ranks the top provider ecosystems: Extendly, HL Pro Tools, SaaS Coaching Academy, Vitt Muller, HighLevel Shop.</div>
+      <div class="card-links"><a href="https://ghlcentral.com/best-go-highlevel-snapshots/">ghlcentral.com/best-go-highlevel-snapshots</a></div>
+    </li>
+    <li>
+      <div class="card-title">Funnelsflex</div>
+      <div class="card-desc">GHL funnel templates library.</div>
+      <div class="card-links"><a href="https://funnelsflex.io/">funnelsflex.io</a></div>
+    </li>
+    <li>
+      <div class="card-title">GHLElite</div>
+      <div class="card-desc">Website and funnel templates built for GHL.</div>
+      <div class="card-links"><a href="https://ghlelite.com/">ghlelite.com</a></div>
+    </li>
+    <li>
+      <div class="card-title">Funnel Pandit. 37+ GHL Funnel Templates</div>
+      <div class="card-desc">Compact curated list, good for a quick scan.</div>
+      <div class="card-links"><a href="https://www.funnelpandit.com/37-ghl-funnel">funnelpandit.com/37-ghl-funnel</a></div>
+    </li>
+    <li>
+      <div class="card-title">E2M Solutions. GHL collections for niche agencies</div>
+      <div class="card-desc">10 grouped collections organized by agency niche.</div>
+      <div class="card-links"><a href="https://www.e2msolutions.com/blog/gohighlevel-templates-guide-for-niche-agencies/">e2msolutions.com/blog/gohighlevel-templates-guide-for-niche-agencies</a></div>
+    </li>
+    <li>
+      <div class="card-title">GHL Experts. Complete guide to finding, using, and customizing GHL funnels</div>
+      <div class="card-desc">Walkthrough plus template pointers.</div>
+      <div class="card-links"><a href="https://www.ghlexperts.com/posts/gohighlevel-funnel-templates-the-complete-guide-to-finding-using-and-customizing-ghl-funnels">ghlexperts.com/posts/gohighlevel-funnel-templates</a></div>
+    </li>
+    <li>
+      <div class="card-title">Official GHL Marketplace</div>
+      <div class="card-desc">Inside your Agency Dashboard / Marketplace / Snapshots. Free and paid bundles.</div>
+      <div class="card-links"><a href="https://marketplace.gohighlevel.com/">marketplace.gohighlevel.com</a></div>
+    </li>
+  </ol>
+</section>
+
+<!-- ==== SECTOR 02 ==== -->
+<section class="tier t2" id="tier2" aria-labelledby="h-tier2">
+  <div class="sector-head">
+    <div class="sector-badge"><span class="sector-num">02</span><span>Sector Two / Swipe</span></div>
+    <div class="sector-meta">06 Entries</div>
+  </div>
+  <h2 id="h-tier2">Platform-agnostic swipe files.</h2>
+  <p class="tier-sub">Highest variant density across archetypes: squeeze, VSL, webinar, tripwire, application, SLO, book funnel, free-plus-shipping, continuity, quiz-to-VSL.</p>
+  <ol class="cards">
+    <li>
+      <div class="card-title">Swiped.co. Sales Funnels archive</div>
+      <div class="card-desc">Gold-standard swipe file. 317 modern examples (mid-90s to now), 201 classics, and 201 reusable components. Searchable.</div>
+      <div class="card-links">
+        <a href="https://swiped.co/collections/sales-funnels/">swiped.co/collections/sales-funnels</a>
+        <a href="https://swiped.co/collections/funnels-8/">swiped.co/collections/funnels-8</a>
+        <a href="https://swiped.co/funnel-search/">swiped.co/funnel-search</a>
+      </div>
+    </li>
+    <li>
+      <div class="card-title">Growbo. Swipe File for Business Sales Funnels</div>
+      <div class="card-desc">175+ landing pages from top marketers, with uploadable files and context.</div>
+      <div class="card-links"><a href="https://www.growbo.com/swipe-file-ads/">growbo.com/swipe-file-ads</a></div>
+    </li>
+    <li>
+      <div class="card-title">Swipe Pages. Funnel Templates Library</div>
+      <div class="card-desc">Cross-industry funnel template gallery with archetype filters.</div>
+      <div class="card-links"><a href="https://swipepages.com/funnel-templates/">swipepages.com/funnel-templates</a></div>
+    </li>
+    <li>
+      <div class="card-title">OptimizePress. 10 Best Sales Funnel Examples</div>
+      <div class="card-desc">Editorial breakdowns of real funnels with what converted and why.</div>
+      <div class="card-links"><a href="https://www.optimizepress.com/sales-funnel-examples/">optimizepress.com/sales-funnel-examples</a></div>
+    </li>
+    <li>
+      <div class="card-title">ProFunnelBuilder. Lead Funnels Swipe File review</div>
+      <div class="card-desc">Walkthrough of the CF Lead Funnels swipe file contents.</div>
+      <div class="card-links"><a href="https://profunnelbuilder.com/lead-funnels-swipe-file/">profunnelbuilder.com/lead-funnels-swipe-file</a></div>
+    </li>
+    <li>
+      <div class="card-title">Master Sales Funnels. Lead Funnels Swipe File guide</div>
+      <div class="card-desc">Companion guide with structure breakdowns.</div>
+      <div class="card-links"><a href="https://mastersalesfunnels.com/clickfunnels/lead-funnels/">mastersalesfunnels.com/clickfunnels/lead-funnels</a></div>
+    </li>
+  </ol>
+</section>
+
+<!-- ==== SECTOR 03 ==== -->
+<section class="tier t3" id="tier3" aria-labelledby="h-tier3">
+  <div class="sector-head">
+    <div class="sector-badge"><span class="sector-num">03</span><span>Sector Three / Visual</span></div>
+    <div class="sector-meta">03 Entries</div>
+  </div>
+  <h2 id="h-tier3">Page-level visual inspiration.</h2>
+  <p class="tier-sub">Thousands of opt-in, sales, checkout, pricing, and thank-you page variants. Best for visual pattern-matching when you want 50 ways to lay out the same step.</p>
+  <ol class="cards">
+    <li>
+      <div class="card-title">Lapa Ninja</div>
+      <div class="card-desc">7,300+ landing pages and 15,000+ full-site screenshots. Filter by category: SaaS, e-commerce, portfolio, and more.</div>
+      <div class="card-links"><a href="https://www.lapa.ninja/">lapa.ninja</a></div>
+    </li>
+    <li>
+      <div class="card-title">Landingfolio</div>
+      <div class="card-desc">930+ landing pages categorized by page type: pricing, about, signup, login, 404.</div>
+      <div class="card-links"><a href="https://landingfolio.com/">landingfolio.com</a></div>
+    </li>
+    <li>
+      <div class="card-title">Really Good Emails</div>
+      <div class="card-desc">Adjacent but critical: best-in-class email sequences for the post-opt-in side of your funnel.</div>
+      <div class="card-links"><a href="https://reallygoodemails.com/">reallygoodemails.com</a></div>
+    </li>
+  </ol>
+</section>
+
+<!-- ==== SECTOR 04 ==== -->
+<section class="tier t4" id="tier4" aria-labelledby="h-tier4">
+  <div class="sector-head">
+    <div class="sector-badge"><span class="sector-num">04</span><span>Sector Four / Proof</span></div>
+    <div class="sector-meta">06 Entries</div>
+  </div>
+  <h2 id="h-tier4">Proof-of-earnings funnel-hack targets.</h2>
+  <p class="tier-sub">Funnels that provably generated $1M+ through a single funnel. Reverse-engineer the live versions by pulling them up and walking every step.</p>
+  <ol class="cards">
+    <li>
+      <div class="card-title">Two Comma Club Live. Linchpin Edition</div>
+      <div class="card-desc">Event and honoree index. Names to search and funnel-hack.</div>
+      <div class="card-links"><a href="https://twocommaclublive.com/linchpin-1">twocommaclublive.com/linchpin-1</a></div>
+    </li>
+    <li>
+      <div class="card-title">Systeme.io. What is the 2 Comma Club</div>
+      <div class="card-desc">Overview with examples of winners you can study.</div>
+      <div class="card-links"><a href="https://systeme.io/blog/2-comma-club">systeme.io/blog/2-comma-club</a></div>
+    </li>
+    <li>
+      <div class="card-title">The Funnel Brother. 2 Comma Club explained</div>
+      <div class="card-desc">Editorial on what the award actually means and how winners structure their funnels.</div>
+      <div class="card-links"><a href="https://www.thefunnelbro.com/2-comma-club/">thefunnelbro.com/2-comma-club</a></div>
+    </li>
+    <li>
+      <div class="card-title">Funnel Hacking Live (FHL 2026)</div>
+      <div class="card-desc">Annual conference. Past breakouts are the single best source of case-study funnel structures with real numbers.</div>
+      <div class="card-links"><a href="https://www.funnelhackinglive.com/fhl2026">funnelhackinglive.com/fhl2026</a></div>
+    </li>
+    <li>
+      <div class="card-title">Funnel Hacking Secrets. Russell Brunson letter</div>
+      <div class="card-desc">The original pitch that defined the "funnel hacking" methodology.</div>
+      <div class="card-links"><a href="https://funnelhackingsecrets.com/theletter">funnelhackingsecrets.com/theletter</a></div>
+    </li>
+    <li>
+      <div class="card-title">Marketing Secrets. Funnel Hacking Revisited</div>
+      <div class="card-desc">Updated thinking on the process of modeling winning funnels.</div>
+      <div class="card-links"><a href="https://marketingsecrets.com/blog/217-funnel-hacking-revisited">marketingsecrets.com/blog/217-funnel-hacking-revisited</a></div>
+    </li>
+  </ol>
+</section>
+
+<!-- ==== SECTOR 05 / BEST PRACTICES ==== -->
+<section class="tier t5" id="tier5" aria-labelledby="h-tier5">
+  <div class="sector-head">
+    <div class="sector-badge"><span class="sector-num">05</span><span>Sector Five / Best Practices</span></div>
+    <div class="sector-meta">18 Principles / 18 Examples</div>
+  </div>
+  <h2 id="h-tier5">Page-type build specs.</h2>
+  <p class="tier-sub">Deterministic rules for the three page types that carry most funnel conversions. Every principle is quantified and sourced. Every gallery tile links to a live, studyable example.</p>
+
+  <!-- HERO -->
+  <div class="bp-group" id="bp-hero">
+    <div class="bp-head">
+      <span class="tag">Hero</span>
+      <span class="title">Hero page / above the fold.</span>
+      <span class="subtitle">06 rules / 06 examples</span>
+    </div>
+    <div class="bp-spec" role="group" aria-label="Hero specs">
+      <div><div class="k">Decision window</div><div class="v">3-5 sec</div></div>
+      <div><div class="k">Headline</div><div class="v">&lt; 44 char</div></div>
+      <div><div class="k">Primary CTAs</div><div class="v">01 only</div></div>
+      <div><div class="k">Load budget</div><div class="v">&lt; 3.0 sec</div></div>
+    </div>
+    <ol class="principles">
+      <li>
+        <div class="rule">Resolve the value prop in under 5 seconds.</div>
+        <div class="detail">Users decide to stay or leave within 3-5 seconds (Nielsen Norman Group). If the page's meaning is not understood within 10 seconds, conversion probability nearly halves. Headline, hero visual, and primary CTA must collectively answer "what is this, who is it for, what do I do" inside that window.</div>
+        <a class="cite" href="https://www.omniconvert.com/blog/hero-section-examples/">omniconvert.com/blog/hero-section-examples</a>
+      </li>
+      <li>
+        <div class="rule">Headline under 44 characters. 8 words or fewer.</div>
+        <div class="detail">The average high-performing H1 headline is under 8 words and 44 characters. Forces clarity and strips jargon. Write the outcome, not the feature.</div>
+        <a class="cite" href="https://www.digitalapplied.com/blog/landing-page-statistics-2026-conversion-data-points">digitalapplied.com/blog/landing-page-statistics-2026-conversion-data-points</a>
+      </li>
+      <li>
+        <div class="rule">One primary CTA above the fold. Repeat it 5-8 times down the page.</div>
+        <div class="detail">Top-performing marketing SaaS pages use 5-8 sections with a single primary CTA repeated throughout. Repositioning a mid-page CTA to above the fold has produced documented lifts of 28% in demo bookings.</div>
+        <a class="cite" href="https://designrevision.com/blog/marketing-saas-landing-pages">designrevision.com/blog/marketing-saas-landing-pages</a>
+      </li>
+      <li>
+        <div class="rule">Show real product UI, not stock photos.</div>
+        <div class="detail">The hero image reinforces the value prop. Users want to see the product interface, not a staged workspace or smiling team. A UI screenshot showing the core interaction beats abstract illustration or mood photography on almost every test.</div>
+        <a class="cite" href="https://www.alfdesigngroup.com/post/saas-hero-section-best-practices">alfdesigngroup.com/post/saas-hero-section-best-practices</a>
+      </li>
+      <li>
+        <div class="rule">Stack social proof inside the hero.</div>
+        <div class="detail">Social proof lifts conversions on B2B SaaS heroes by an average of 37% (range 10-270%). Logos of notable customers, star ratings with count, or a single credibility line ("Trusted by 12,000+ operators") belongs in the first viewport.</div>
+        <a class="cite" href="https://www.klientboost.com/landing-pages/saas-landing-page/">klientboost.com/landing-pages/saas-landing-page</a>
+      </li>
+      <li>
+        <div class="rule">Load under 3 seconds. Every 0.1s costs 8-10% conversion.</div>
+        <div class="detail">53% of mobile users abandon sites that take longer than 3 seconds to load. Each 0.1-second speed improvement produces an 8-10% conversion lift. Optimize hero images (AVIF/WebP), defer non-critical scripts, inline critical CSS.</div>
+        <a class="cite" href="https://uxarmy.com/blog/first-impressions-the-case-of-landing-pages/">uxarmy.com/blog/first-impressions-the-case-of-landing-pages</a>
+      </li>
+    </ol>
+    <div class="gallery-head">Hero gallery / live sales funnels</div>
+    <div class="gallery">
+      <a class="tile" href="https://www.dotcomsecrets.com/" data-idx="01">
+        <div class="domain">dotcomsecrets.com</div>
+        <div class="note">Russell Brunson. Free-plus-shipping book funnel hero. Classic outcome-first headline, book mockup as the hero visual, single CTA.</div>
+        <div class="tags"><span class="chip">Rule 02</span> / <span class="chip">03</span> / <span class="chip">04</span></div>
+      </a>
+      <a class="tile" href="https://www.expertsecrets.com/" data-idx="02">
+        <div class="domain">expertsecrets.com</div>
+        <div class="note">Brunson's second free-book funnel. Same skeleton as DotCom Secrets but rewritten for the "expert/coach" avatar. Study the copy swap.</div>
+        <div class="tags"><span class="chip">Rule 01</span> / <span class="chip">02</span></div>
+      </a>
+      <a class="tile" href="https://acquisition.com/books" data-idx="03">
+        <div class="domain">acquisition.com/books</div>
+        <div class="note">Alex Hormozi. $100M book trilogy funnel. Big-number social proof ("3M+ copies sold") and one stacked CTA above the fold.</div>
+        <div class="tags"><span class="chip">Rule 03</span> / <span class="chip">05</span></div>
+      </a>
+      <a class="tile" href="https://shop.acquisition.com/products/100m-offers-hardcover" data-idx="04">
+        <div class="domain">shop.acquisition.com/products/100m-offers-hardcover</div>
+        <div class="note">Hormozi product-page hero. Single offer, stacked bonus/proof, short outcome headline. Direct-response e-commerce at its cleanest.</div>
+        <div class="tags"><span class="chip">Rule 02</span> / <span class="chip">05</span></div>
+      </a>
+      <a class="tile" href="https://www.clickfunnels.com/" data-idx="05">
+        <div class="domain">clickfunnels.com</div>
+        <div class="note">Brunson's own homepage funnel. Hero stacks short headline, demo CTA, and a customer-count line. Study the CTA repetition down the page.</div>
+        <div class="tags"><span class="chip">Rule 03</span> / <span class="chip">05</span></div>
+      </a>
+      <a class="tile" href="https://www.funnelhackinglive.com/fhl2026" data-idx="06">
+        <div class="domain">funnelhackinglive.com/fhl2026</div>
+        <div class="note">High-ticket event registration hero. Speaker logos + credibility stack, countdown timer, one "Claim Your Ticket" CTA.</div>
+        <div class="tags"><span class="chip">Rule 05</span> / <span class="chip">03</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- VSL -->
+  <div class="bp-group" id="bp-vsl">
+    <div class="bp-head">
+      <span class="tag">VSL</span>
+      <span class="title">Video sales letter page.</span>
+      <span class="subtitle">06 rules / 06 examples</span>
+    </div>
+    <div class="bp-spec" role="group" aria-label="VSL specs">
+      <div><div class="k">Hook window</div><div class="v">&lt; 5 sec</div></div>
+      <div><div class="k">Runtime</div><div class="v">3-8 min</div></div>
+      <div><div class="k">Verbal CTAs</div><div class="v">3+</div></div>
+      <div><div class="k">LP lift</div><div class="v">+86%</div></div>
+    </div>
+    <ol class="principles">
+      <li>
+        <div class="rule">Hook in under 5 seconds.</div>
+        <div class="detail">VSL viewers abandon fastest in the opening. Less than 5 seconds to prove the video deserves attention. Open with a concrete pattern-break: a counterintuitive claim, a named enemy, or a promised reveal with a countdown phrase ("in the next 3 minutes I'll show you...").</div>
+        <a class="cite" href="https://copyposse.com/blog/how-to-write-a-high-converting-video-sales-letter-vsl-from-scratch/">copyposse.com/blog/how-to-write-a-high-converting-video-sales-letter-vsl-from-scratch</a>
+      </li>
+      <li>
+        <div class="rule">Runtime: 3-8 minutes for direct response. 60-120 sec for top-of-funnel.</div>
+        <div class="detail">Most high-converting VSLs sit between 3 and 8 minutes. Top-of-funnel awareness spots run 60-120 seconds. High-intent "apply-to-work-with-us" pages run 2-5 minutes. Length is dictated by offer complexity, not preference.</div>
+        <a class="cite" href="https://swipepages.com/blog/7-best-vsl-landing-page-examples-of-2026/">swipepages.com/blog/7-best-vsl-landing-page-examples-of-2026</a>
+      </li>
+      <li>
+        <div class="rule">Script structure: Hook. Problem. Solution. Proof. Objections. CTA.</div>
+        <div class="detail">The canonical six-beat structure. Every high-converting VSL of the last decade follows it. Skipping a beat leaves a hole a skeptical viewer will fall through. Proof and objections are where most scripts lose conversions.</div>
+        <a class="cite" href="https://www.clickfunnels.com/blog/the-dna-of-a-high-converting-vsl/">clickfunnels.com/blog/the-dna-of-a-high-converting-vsl</a>
+      </li>
+      <li>
+        <div class="rule">Drop verbal CTAs starting right after product introduction, not at the end.</div>
+        <div class="detail">Most viewers do not reach the end. Mention the action repeatedly throughout the video, first time right after you introduce the product and offer. Typical placements: after the hook, after the solution reveal, after each objection, and at close.</div>
+        <a class="cite" href="https://thrivethemes.com/video-sales-letter-script/">thrivethemes.com/video-sales-letter-script</a>
+      </li>
+      <li>
+        <div class="rule">Stack credibility above the fold before the player loads.</div>
+        <div class="detail">VSL audiences are defensive. Lead with named endorsements, client counts, certifications, awards, and media logos. A short credibility bar above the player measurably increases play rate.</div>
+        <a class="cite" href="https://ryanzofay.com/best-vsl-landing-marketing/">ryanzofay.com/best-vsl-landing-marketing</a>
+      </li>
+      <li>
+        <div class="rule">Strip page chrome. No nav. Delayed CTA button. One exit.</div>
+        <div class="detail">The page exists to serve the video. Remove top nav, footer menus, sidebar links. Many top VSLs reveal the buy button only after a threshold of watch time. Video on a landing page boosts conversion up to 86%; a busy page erases that lift.</div>
+        <a class="cite" href="https://www.leadpages.com/templates/landing-page-template-new/vsl-video-sales-letter">leadpages.com/templates/landing-page-template-new/vsl-video-sales-letter</a>
+      </li>
+    </ol>
+    <div class="gallery-head">VSL gallery / live sales funnels</div>
+    <div class="gallery">
+      <a class="tile" href="https://losethebackpain.com/" data-idx="01">
+        <div class="domain">losethebackpain.com</div>
+        <div class="note">Healthy Back Institute. Canonical long-form health VSL. Study the opener, the authority-stacking proof block, and the objection sequence.</div>
+        <div class="tags"><span class="chip">Rule 01</span> / <span class="chip">03</span> / <span class="chip">05</span></div>
+      </a>
+      <a class="tile" href="https://www.clickfunnels.com/" data-idx="02">
+        <div class="domain">clickfunnels.com</div>
+        <div class="note">Brunson's homepage VSL. Six-beat script, verbal CTAs threaded throughout, stripped chrome below the fold.</div>
+        <div class="tags"><span class="chip">Rule 03</span> / <span class="chip">04</span> / <span class="chip">06</span></div>
+      </a>
+      <a class="tile" href="https://swiped.co/types/vsl/" data-idx="03">
+        <div class="domain">swiped.co/types/vsl</div>
+        <div class="note">Swiped.co's VSL archive, heavy with Agora direct-response publishing funnels. Densest single source of dissectable scripts.</div>
+        <div class="tags"><span class="chip">Rule 03</span></div>
+      </a>
+      <a class="tile" href="https://swipepages.com/blog/7-best-vsl-landing-page-examples-of-2026/" data-idx="04">
+        <div class="domain">swipepages.com/blog/7-best-vsl-landing-page-examples-of-2026</div>
+        <div class="note">Annotated teardown of 7 live VSL funnels: Grant Cardone, Todd Brown, Elite Businessman, Frese Recruiting, SJAK, Persuasion Experience. Each dissected for hook, CTA frequency, and proof stacking.</div>
+        <div class="tags"><span class="chip">Rule 04</span> / <span class="chip">05</span></div>
+      </a>
+      <a class="tile" href="https://www.emaildrips.com/sales-funnel-examples/video-sales-letter-funnels/" data-idx="05">
+        <div class="domain">emaildrips.com/sales-funnel-examples/video-sales-letter-funnels</div>
+        <div class="note">7 VSL funnels walked step-by-step with screenshots from marketing experts. Includes info-product and service examples.</div>
+        <div class="tags"><span class="chip">Rule 02</span> / <span class="chip">03</span> / <span class="chip">06</span></div>
+      </a>
+      <a class="tile" href="https://funnelhackingsecrets.com/theletter" data-idx="06">
+        <div class="domain">funnelhackingsecrets.com/theletter</div>
+        <div class="note">Brunson's Funnel Hacking Secrets VSL. Long-form info-product VSL with stacked-value offer, stripped chrome, and delayed-reveal order form.</div>
+        <div class="tags"><span class="chip">Rule 02</span> / <span class="chip">06</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- SQUEEZE -->
+  <div class="bp-group" id="bp-squeeze">
+    <div class="bp-head">
+      <span class="tag">Squeeze</span>
+      <span class="title">Squeeze / opt-in page.</span>
+      <span class="subtitle">06 rules / 06 examples</span>
+    </div>
+    <div class="bp-spec" role="group" aria-label="Squeeze specs">
+      <div><div class="k">Form fields</div><div class="v">01-02</div></div>
+      <div><div class="k">Good CVR</div><div class="v">&gt;= 12%</div></div>
+      <div><div class="k">Top CVR</div><div class="v">27%+</div></div>
+      <div><div class="k">Field cost</div><div class="v">-50% CVR</div></div>
+    </div>
+    <ol class="principles">
+      <li>
+        <div class="rule">One form field. Two max. Email-only by default.</div>
+        <div class="detail">As form fields increase, conversion drops roughly 50%. Email-only is the lowest-friction, highest-volume option. Add name only if the downstream email sequence actually uses the first-name token.</div>
+        <a class="cite" href="https://www.seedprod.com/squeeze-page-examples/">seedprod.com/squeeze-page-examples</a>
+      </li>
+      <li>
+        <div class="rule">Benefit-driven headline. Specific number or specific outcome.</div>
+        <div class="detail">"Get an extra 25,000 visitors per month" beats "Grow your traffic." Specificity beats abstraction. Lead with the end state your lead magnet delivers, not the magnet itself.</div>
+        <a class="cite" href="https://www.klientboost.com/landing-pages/squeeze-page/">klientboost.com/landing-pages/squeeze-page</a>
+      </li>
+      <li>
+        <div class="rule">Everything above the fold. No scrolling required to convert.</div>
+        <div class="detail">Headline, sub-headline, form, and CTA must all be visible without scroll. Squeeze pages are not for long-form copy. If the offer needs more copy, the page is a sales letter, not a squeeze.</div>
+        <a class="cite" href="https://leadpages.com/blog/opt-in-page">leadpages.com/blog/opt-in-page</a>
+      </li>
+      <li>
+        <div class="rule">Kill every distraction. No nav, no footer links, no sidebar.</div>
+        <div class="detail">The only two actions available on a squeeze page are "submit" or "leave." Navigation, logos-to-homepage, and outbound links create a third option and lower conversion. Remove them.</div>
+        <a class="cite" href="https://unbounce.com/lead-generation/what-is-a-squeeze-page-anyways-with-examples/">unbounce.com/lead-generation/what-is-a-squeeze-page-anyways-with-examples</a>
+      </li>
+      <li>
+        <div class="rule">Multi-step form when the offer justifies extra data.</div>
+        <div class="detail">If you genuinely need more than an email, split the form. Step 1 shows a single button, not the fields. Commitment bias then pulls users through steps 2-3. Measurably lower abandonment than presenting all fields at once.</div>
+        <a class="cite" href="https://instapage.com/blog/squeeze-page-examples-critiqued">instapage.com/blog/squeeze-page-examples-critiqued</a>
+      </li>
+      <li>
+        <div class="rule">Pair the form with one concrete proof element.</div>
+        <div class="detail">One named testimonial with a result, one aggregated count ("47,382 operators subscribed"), or one recognizable logo bar. Not three. Adding a 3-10 minute video next to the form can lift conversion up to 80%, but video is optional; proof is not.</div>
+        <a class="cite" href="https://optinmonster.com/create-a-squeeze-page/">optinmonster.com/create-a-squeeze-page</a>
+      </li>
+    </ol>
+    <div class="gallery-head">Squeeze gallery / live sales funnels</div>
+    <div class="gallery">
+      <a class="tile" href="https://swiped.co/file/free-report-squeeze-page-from-ryan-deiss/" data-idx="01">
+        <div class="domain">swiped.co/file/free-report-squeeze-page-from-ryan-deiss</div>
+        <div class="note">Ryan Deiss. Documented 60.34% conversion rate. White background, single email field, "how to" headline pattern. The reference.</div>
+        <div class="tags"><span class="chip">Rule 01</span> / <span class="chip">02</span> / <span class="chip">04</span></div>
+      </a>
+      <a class="tile" href="https://swiped.co/person/frank-kern/" data-idx="02">
+        <div class="domain">swiped.co/person/frank-kern</div>
+        <div class="note">Frank Kern archive. Every squeeze hinges on "how to get [result] without [frustration]." Study the headline template across offers.</div>
+        <div class="tags"><span class="chip">Rule 02</span></div>
+      </a>
+      <a class="tile" href="https://www.dotcomsecrets.com/" data-idx="03">
+        <div class="domain">dotcomsecrets.com</div>
+        <div class="note">Brunson free-plus-shipping book funnel. The opt-in step captures email + shipping; the upsell chain runs off it. Study the 2-step commitment path.</div>
+        <div class="tags"><span class="chip">Rule 03</span> / <span class="chip">05</span></div>
+      </a>
+      <a class="tile" href="https://www.clickfunnels.com/blog/squeeze-page-template/" data-idx="04">
+        <div class="domain">clickfunnels.com/blog/squeeze-page-template</div>
+        <div class="note">ClickFunnels' official 4 high-converting squeeze templates with live examples. Covers webinar opt-in, free-report, video squeeze, and discount squeeze.</div>
+        <div class="tags"><span class="chip">Rule 01</span> / <span class="chip">03</span> / <span class="chip">06</span></div>
+      </a>
+      <a class="tile" href="https://j2kinteractive.gumroad.com/l/squeeze" data-idx="05">
+        <div class="domain">j2kinteractive.gumroad.com/l/squeeze</div>
+        <div class="note">8 top-converting squeeze templates from Kern, Deiss, Jenkins, Walker, and Pagan. Classic swipe with field counts, CTAs, and layouts documented.</div>
+        <div class="tags"><span class="chip">Rule 01</span> / <span class="chip">04</span></div>
+      </a>
+      <a class="tile" href="https://www.acquisition.com/free-audiobooks" data-idx="06">
+        <div class="domain">acquisition.com/free-audiobooks</div>
+        <div class="note">Hormozi's free-audiobook squeeze. Name + email in exchange for the $100M Offers and $100M Leads audiobooks. Live, scaled lead magnet funnel feeding the Acquisition.com list.</div>
+        <div class="tags"><span class="chip">Rule 01</span> / <span class="chip">02</span> / <span class="chip">06</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==== OPERATING PROCEDURE ==== -->
+<section class="howto" id="howto" aria-labelledby="h-op">
+  <div class="sector-badge"><span class="sector-num">OP</span><span>Operating Procedure</span></div>
+  <h2 id="h-op">Running the spec.</h2>
+  <ol>
+    <li><strong>Structure first.</strong> Clone a CF share-funnel or import a GHL snapshot so you can see every page, offer, upsell, and email in one place.</li>
+    <li><strong>Then breadth.</strong> Open Swiped.co and skim 30 to 50 funnels across archetypes. Note which archetype fits your offer.</li>
+    <li><strong>Then layout variants.</strong> Hit Lapa Ninja or Landingfolio for 20+ visual takes on the single page you want to rebuild.</li>
+    <li><strong>Then proof.</strong> Pick three Two Comma Club winners in adjacent niches. Visit their live funnels. Map each page, CTA, bump, upsell, and downsell. That becomes your blueprint.</li>
+  </ol>
+</section>
+
+<footer>
+  <div class="cell">
+    <div class="label">Location</div>
+    <div class="value">~/Projects/funnel-repositories/</div>
+  </div>
+  <div class="cell">
+    <div class="label">Build</div>
+    <div class="value">2026.04.24</div>
+  </div>
+  <div class="cell">
+    <div class="label">Sectors</div>
+    <div class="value">05 / 05</div>
+  </div>
+  <div class="cell">
+    <div class="label">Contents</div>
+    <div class="value">31 src / 18 pri / 18 ex</div>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
